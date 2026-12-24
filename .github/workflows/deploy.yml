@@ -1,0 +1,38 @@
+name: Deploy Infrastructure
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+
+    # TODO: pastikan job ini tetap satu job saja (soal: single-job pipeline).
+
+    env:
+      # TODO: tambahkan variabel yang dibutuhkan Terraform.
+      # Contoh: TF_VAR_db_password dari secret DB_PASSWORD, TF_VAR_lab_role_arn.
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # TODO: tambahkan setup Terraform memakai action resmi HashiCorp (hashicorp/setup-terraform).
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          # TODO: lengkapi input untuk akses key dan session token dari secrets.
+          aws-region: ${{ env.AWS_REGION }}
+
+      # TODO: terraform fmt -check
+      # TODO: terraform init
+      # TODO: terraform validate
+      # TODO: terraform plan
+      # TODO: terraform apply -auto-approve (hanya di branch main)
